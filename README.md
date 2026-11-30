@@ -758,7 +758,7 @@ The service uses two configuration files: `config.json` for service runtime para
 - `cors_allowed_origins` (string array): When set, only these origins may call the API cross-origin, and they are allowed credentials, e.g. `["https://www.example.com"]`. Matching is exact on scheme, host and port (omit default ports such as `:443`); `null` is never allowed. When empty or `["*"]` (default), any origin is allowed with `Access-Control-Allow-Origin: *` and credentials are not allowed.
 - `log_level` (string): Log level (`debug`, `info`, `warn`, `error`, `none`), default `info`.
 - `api_keys` (string array): API authentication keys.
-- `auth_apis` (string array): Auth APIs. `/rate-limit` always requires an API key, even if it is not listed here, so it cannot be used until `api_keys` is set：
+- `auth_apis` (string array): Additional APIs that require an API key. The default APIs listed below (`/rate-limit`, every `/api/v1/manage/*` endpoint and the gRPC `GetStatusInfo`/`DelStatusInfo` methods) always require an API key, even if they are not listed here, so they cannot be used until `api_keys` is set. This list can only add APIs to the protected set, it cannot remove a default one:
     - default: ["/rate-limit",
       "/api/v1/manage/get-status-info",
       "/api/v1/manage/del-status-info",
