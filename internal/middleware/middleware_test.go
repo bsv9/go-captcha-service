@@ -80,7 +80,6 @@ func TestRateLimitMiddleware(t *testing.T) {
 	})
 
 	t.Run("ExceedLimit", func(t *testing.T) {
-		t.Skip("pre-existing: RateLimitMiddleware uses limiter.Wait, which queues requests instead of rejecting them")
 		req := httptest.NewRequest("GET", "/test", nil)
 		rr := httptest.NewRecorder()
 		mw(handler)(rr, req) // First request
@@ -221,4 +220,12 @@ func TestGRPCInterceptor(t *testing.T) {
 		assert.Error(t, err)
 		assert.Equal(t, codes.Unauthenticated, status.Code(err))
 	})
+}
+
+func TestRateLimitHandlerBodyTooLarge(t *testing.T) {
+	handler := RateLimitHandler(NewDynamicLimiter(1000, 1000), zap.NewNop())
+	body := `{"qps":10,"burst":10,"pad":"` + strings.Repeat("x", 8<<10) + `"}`
+	rr := httptest.NewRecorder()
+	handler(rr, httptest.NewRequest("POST", "/rate-limit", strings.NewReader(body)))
+	assert.Equal(t, http.StatusBadRequest, rr.Code)
 }
