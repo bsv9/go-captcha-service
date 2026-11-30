@@ -71,22 +71,37 @@ Merge order into `master` follows the dependencies.
 | `chore/fix-test-build` | | Make the upstream test suite build and pass | not opened | in master |
 | `test/container-integration-tests` | chore | Cache integration tests against containers | not opened | in master |
 | `fix/etcd-cache-lease` | test/container-integration-tests | etcd deleted every key right after writing it | not opened | in master |
-| `fix/one-time-captcha` | chore | Captcha keys are single-use; atomic check (no replay, no parallel guessing) | not opened | in master |
+| `fix/one-time-captcha` | chore | Captcha keys are single-use; atomic check (no replay, no parallel guessing); pending/solved captchas are not destroyed by stray calls | not opened | in master |
 | `fix/protect-rate-limit-endpoint` | chore | `/rate-limit` always requires an API key (breaking for keyless callers) | not opened | in master |
 | `fix/random-captcha-keys` | chore | Random UUIDv4 keys; snowflake keys were predictable and collided within a millisecond | not opened | in master |
 | `fix/cors-whitelist` | chore | `cors_allowed_origins`; no more reflecting any origin with credentials | not opened | in master |
 | `fix/no-answer-in-status-info` | chore | `get-status-info` no longer returns the captcha answer | not opened | in master |
-| `fix/per-ip-rate-limit` | chore | Optional per-client-IP rate limit and `trusted_proxies` (off by default) | not opened | in master |
+| `fix/per-ip-rate-limit` | chore | Optional per-client-IP rate limit for HTTP and (separately) gRPC, `trusted_proxies` (off by default) | not opened | in master |
 | `fix/bind-captcha-to-client` | fix/per-ip-rate-limit | Optional binding of a captcha to the requesting client IP (off by default) | not opened | in master |
+| `fix/check-data-type-confusion` | chore | **Critical:** check-data validated against the client-chosen captcha type; any captcha passed with "0,0" | not opened | in master |
+| `fix/captcha-instance-map-races` | chore | Unsynchronised captcha instance maps; hot reload under traffic crashed the process | not opened | in master |
+| `fix/resource-path-hardening` | chore | Resource path containment, image size limit, upload type checks, upload size limit enforced | not opened | in master |
+| `fix/health-check-and-log-level` | chore | Docker health check always failed; log level was never applied | not opened | in master |
+| `fix/request-limits` | chore | Global limiter rejects with 429 instead of queueing; JSON body size limits | not opened | in master |
+| `fix/api-key-handling` | fix/protect-rate-limit-endpoint | API keys not logged, constant-time comparison, all manage endpoints always protected | not opened | in master |
+| `fix/memcache-client-lifecycle` | chore | Memcache Close releases connections; cache_ttl capped at 30 days for memcache | not opened | in master |
+| `fix/dev-compose-localhost` | chore | Development compose files bind store ports to 127.0.0.1 | not opened | in master |
 
 ## Known open issues
 
 - Basic slide mode (`slide-default`) returns the answer's Y as `display_y` by
   design; the tile is cut from the master image, so it is solvable by computer
   vision either way. Prefer `drag-default` or click captchas for sensitive forms.
-- The global rate limiter waits for a token instead of rejecting (requests
-  queue up rather than get 429).
-- The circuit breaker (HTTP and gRPC) never sees handler failures, so it never
-  trips.
+- A verified captcha keeps the full `cache_ttl` until it is redeemed (a shorter
+  verified TTL would need a per-call TTL in every cache backend).
+- CORS preflight (OPTIONS) requests are answered before the per-IP limit, so
+  browsers can read 429 responses; preflights are cheap.
+- `get-status-info` returns the bound client IP (`client`) when
+  `bind_captcha_to_client_ip` is on (management endpoint, API key required).
+- Slide (±4 px) and rotate (±2°) tolerances are unchanged (UX decision).
+- Dependency vulnerability scan (`govulncheck`) has not been run yet:
+  `go run golang.org/x/vuln/cmd/govulncheck@v1.1.4 ./...`
 - `GetDelCache` is covered against real etcd/Memcached only by an ad-hoc run;
   a committed integration test is still to be added.
+- `README_zh.md` only partly reflects the fork's new settings (changes are
+  written in English).
