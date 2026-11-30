@@ -86,6 +86,7 @@ Merge order into `master` follows the dependencies.
 | `fix/api-key-handling` | fix/protect-rate-limit-endpoint | API keys not logged, constant-time comparison, all manage endpoints always protected | not opened | in master |
 | `fix/memcache-client-lifecycle` | chore | Memcache Close releases connections; cache_ttl capped at 30 days for memcache | not opened | in master |
 | `fix/dev-compose-localhost` | chore | Development compose files bind store ports to 127.0.0.1 | not opened | in master |
+| `docs/nginx-backend-integration` | fix/bind-captcha-to-client | README: recommended Nginx setup (browser fetches, backend verifies) | not opened | in master |
 
 ## Known open issues
 
