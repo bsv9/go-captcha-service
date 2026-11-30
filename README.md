@@ -672,6 +672,7 @@ The service uses two configuration files: `config.json` for service runtime para
    "rate_limit_qps": 1000,
    "rate_limit_burst": 1000,
    "enable_cors": true,
+   "cors_allowed_origins": [],
    "log_level": "info",
    "api_keys": ["my-secret-key-123", "another-key-456", "another-key-789"]
 }
@@ -736,6 +737,7 @@ The service uses two configuration files: `config.json` for service runtime para
 - `rate_limit_qps` (integer): API requests per second limit, default `1000`.
 - `rate_limit_burst` (integer): API burst capacity limit, default `1000`.
 - `enable_cors` (boolean): Enables CORS, default `true`.
+- `cors_allowed_origins` (string array): When set, only these origins may call the API cross-origin, and they are allowed credentials, e.g. `["https://www.example.com"]`. Matching is exact on scheme, host and port (omit default ports such as `:443`); `null` is never allowed. When empty or `["*"]` (default), any origin is allowed with `Access-Control-Allow-Origin: *` and credentials are not allowed.
 - `log_level` (string): Log level (`debug`, `info`, `warn`, `error`), default `info`.
 - `api_keys` (string array): API authentication keys.
 - `auth_apis` (string array): Auth APIs：
