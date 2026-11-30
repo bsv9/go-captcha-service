@@ -39,6 +39,34 @@ func NewCommonLogic(svcCtx *common.SvcContext) *CommonLogic {
 	}
 }
 
+// unknownClient is stored when binding is enabled but the client IP cannot be
+// determined. It never equals a resolved IP, so such an entry can never be
+// answered (fail closed).
+const unknownClient = "unknown"
+
+// bindClient records the requesting client's IP on a new captcha entry when
+// bind_captcha_to_client_ip is enabled.
+func bindClient(ctx context.Context, cfg config.Config, captData *cache.CaptCacheData) {
+	if !cfg.BindCaptchaToClientIP {
+		return
+	}
+	captData.Client = common.ClientIPFromContext(ctx)
+	if captData.Client == "" {
+		captData.Client = unknownClient
+	}
+}
+
+// clientMatches reports whether the current request comes from the client
+// the captcha was issued to. Entries issued without binding always match;
+// a bound entry never matches a request whose client IP is unknown.
+func clientMatches(ctx context.Context, captData *cache.CaptCacheData) bool {
+	if captData.Client == "" {
+		return true
+	}
+	ip := common.ClientIPFromContext(ctx)
+	return ip != "" && ip != unknownClient && captData.Client == ip
+}
+
 // Captcha entry states stored in cache.CaptCacheData.Status.
 const (
 	captStatusPending  = 0
