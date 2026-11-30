@@ -126,3 +126,25 @@ func TestDynamicConfig(t *testing.T) {
 	assert.Equal(t, []string{"key2", "key3"}, cfg.APIKeys)
 	assert.Equal(t, 2000, cfg.RateLimitQPS)
 }
+
+func TestValidatePerIPRateLimit(t *testing.T) {
+	cfg := DefaultConfig()
+	assert.NoError(t, Validate(cfg), "disabled by default")
+
+	cfg.PerIPRateLimitQPS = 5
+	assert.Error(t, Validate(cfg), "burst is required when enabled")
+
+	cfg.PerIPRateLimitBurst = 10
+	assert.NoError(t, Validate(cfg))
+
+	cfg.PerIPRateLimitQPS = -1
+	assert.Error(t, Validate(cfg))
+	cfg.PerIPRateLimitQPS = 5
+
+	cfg.TrustedProxies = []string{"10.0.0.0/8", "192.168.1.1", "::1"}
+	assert.NoError(t, Validate(cfg))
+	cfg.TrustedProxies = []string{"10.0.0.0/33"}
+	assert.Error(t, Validate(cfg))
+	cfg.TrustedProxies = []string{"proxy.local"}
+	assert.Error(t, Validate(cfg))
+}

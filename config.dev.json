@@ -46,6 +46,9 @@
 
   "rate_limit_qps": 1000,
   "rate_limit_burst": 1000,
+  "per_ip_rate_limit_qps": 0,
+  "per_ip_rate_limit_burst": 0,
+  "trusted_proxies": [],
   "enable_cors": true,
   "log_level": "info",
   "api_keys": ["my-secret-key-123", "another-key-456", "another-key-789"],
