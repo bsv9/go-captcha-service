@@ -48,10 +48,13 @@ type Config struct {
 	// TrustedProxies lists reverse proxies (IPs or CIDRs) whose
 	// X-Forwarded-For header is used to determine the client IP.
 	TrustedProxies []string `json:"trusted_proxies"`
-	EnableCors     bool     `json:"enable_cors"`
-	APIKeys        []string `json:"api_keys"`
-	AuthAPIs       []string `json:"auth_apis"`
-	LogLevel       string   `json:"log_level"` // error, debug, info, none
+	// BindCaptchaToClientIP makes a captcha verifiable only from the client
+	// IP that requested it.
+	BindCaptchaToClientIP bool     `json:"bind_captcha_to_client_ip"`
+	EnableCors            bool     `json:"enable_cors"`
+	APIKeys               []string `json:"api_keys"`
+	AuthAPIs              []string `json:"auth_apis"`
+	LogLevel              string   `json:"log_level"` // error, debug, info, none
 
 	EnableDynamicConfig         bool   `json:"enable_dynamic_config"`
 	DynamicConfigType           string `json:"dynamic_config_type"` // etcd, zookeeper, consul, nacos
@@ -265,6 +268,7 @@ func (dc *DynamicConfig) HotUpdate(cfg Config) error {
 	dc.Config.PerIPRateLimitQPS = cfg.PerIPRateLimitQPS
 	dc.Config.PerIPRateLimitBurst = cfg.PerIPRateLimitBurst
 	dc.Config.TrustedProxies = cfg.TrustedProxies
+	dc.Config.BindCaptchaToClientIP = cfg.BindCaptchaToClientIP
 
 	return nil
 }

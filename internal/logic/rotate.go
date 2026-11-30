@@ -87,6 +87,7 @@ func (cl *RotateCaptLogic) GetData(ctx context.Context, id string) (res *adapt.C
 		Type:   ttype,
 		Status: 0,
 	}
+	bindClient(ctx, cl.dynamicCfg.Get(), cacheData)
 	cacheDataByte, err := json.Marshal(cacheData)
 	if err != nil {
 		return nil, fmt.Errorf("failed to json marshal: %v", err)
@@ -147,7 +148,7 @@ func (cl *RotateCaptLogic) CheckData(ctx context.Context, key string, angle int)
 		return false, nil
 	}
 
-	ret := rotate.Validate(angle, dct.Angle, 2)
+	ret := clientMatches(ctx, cacheCaptData) && rotate.Validate(angle, dct.Angle, 2)
 
 	if ret {
 		cacheCaptData.Status = 1
