@@ -9,6 +9,8 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"net/http"
 	"strconv"
 
@@ -317,6 +319,10 @@ func (h *HTTPHandlers) UploadResourceHandler(w http.ResponseWriter, r *http.Requ
 		return
 	}
 
+	// Limit the body before anything reads it: FormValue parses the whole
+	// multipart body.
+	r.Body = http.MaxBytesReader(w, r.Body, maxUploadSize)
+
 	dirname := r.FormValue("dirname")
 	if dirname == "" {
 		middleware.WriteError(w, http.StatusBadRequest, "dirname is required")
@@ -327,8 +333,6 @@ func (h *HTTPHandlers) UploadResourceHandler(w http.ResponseWriter, r *http.Requ
 		middleware.WriteError(w, http.StatusBadRequest, "invalid directory name")
 		return
 	}
-
-	r.Body = http.MaxBytesReader(w, r.Body, maxUploadSize)
 
 	// Parse multipart/form-data
 	if err := r.ParseMultipartForm(maxUploadSize); err != nil {
@@ -344,6 +348,13 @@ func (h *HTTPHandlers) UploadResourceHandler(w http.ResponseWriter, r *http.Requ
 	}
 
 	ret, allDone, err := h.resourceLogic.SaveResource(r.Context(), dirname, files)
+	if errors.Is(err, logic.ErrUnsupportedResourceType) {
+		h.logger.Warn("[HttpHandler] Rejected resource upload, err: ", zap.Error(err))
+		middleware.WriteError(w, http.StatusBadRequest, fmt.Sprintf(
+			"unsupported or invalid file: allowed are png/jpg/jpeg images up to %dx%d and ttf/otf fonts",
+			helper.MaxImageWidth, helper.MaxImageHeight))
+		return
+	}
 	if !ret && err != nil {
 		h.logger.Warn("[HttpHandler] Failed to save resource, err: ", zap.Error(err))
 		middleware.WriteError(w, http.StatusBadRequest, "save resource fail")
