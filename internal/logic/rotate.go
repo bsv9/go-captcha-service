@@ -131,6 +131,12 @@ func (cl *RotateCaptLogic) CheckData(ctx context.Context, key string, angle int)
 		return false, nil
 	}
 
+	// Reject entries issued for a different captcha type (the id in the
+	// request is chosen by the client).
+	if !isCaptType(cacheCaptData, consts.GoCaptchaTypeRotate) {
+		return false, nil
+	}
+
 	var dct *rotate.Block
 	captDataStr, err := json.Marshal(cacheCaptData.Data)
 	if err != nil {

@@ -39,6 +39,19 @@ func NewCommonLogic(svcCtx *common.SvcContext) *CommonLogic {
 	}
 }
 
+// isCaptType reports whether a stored captcha entry has one of the given
+// types. CheckData must only evaluate an answer against an entry of its own
+// type: decoding another type's data into the wrong struct yields zero values
+// (X=0, Y=0, Angle=0), which a trivial answer such as "0,0" would match.
+func isCaptType(captData *cache.CaptCacheData, types ...int) bool {
+	for _, t := range types {
+		if captData.Type == t {
+			return true
+		}
+	}
+	return false
+}
+
 // unknownClient is stored when binding is enabled but the client IP cannot be
 // determined. It never equals a resolved IP, so such an entry can never be
 // answered (fail closed).
