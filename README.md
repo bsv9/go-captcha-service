@@ -1141,6 +1141,7 @@ Hot-reloadable fields in `config.json` include:
 * `log_level`
 * `rate_limit_qps`
 * `rate_limit_burst`
+* `cors_allowed_origins`
 * `per_ip_rate_limit_qps`
 * `per_ip_rate_limit_burst`
 * `trusted_proxies`
