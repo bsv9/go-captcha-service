@@ -126,3 +126,10 @@ func TestDynamicConfig(t *testing.T) {
 	assert.Equal(t, []string{"key2", "key3"}, cfg.APIKeys)
 	assert.Equal(t, 2000, cfg.RateLimitQPS)
 }
+
+func TestMergeWithFlagsLogLevel(t *testing.T) {
+	cfg := DefaultConfig()
+	cfg.LogLevel = "info"
+	assert.Equal(t, "debug", MergeWithFlags(cfg, map[string]interface{}{"log-level": "debug"}).LogLevel)
+	assert.Equal(t, "info", MergeWithFlags(cfg, map[string]interface{}{"log-level": ""}).LogLevel)
+}

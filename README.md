@@ -238,7 +238,7 @@ PM2 is a Node.js process manager that can manage Go services, providing process 
     EXPOSE 8080 50051
     
     HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-    CMD ["/app/go-captcha-service", "--health-check"] || exit 1
+    CMD ["/app/go-captcha-service", "--health-check=true"]
     
     CMD ["/app/go-captcha-service"]
    ```
@@ -576,7 +576,7 @@ Note: Startup parameters correspond to fields in `config.json`. It is recommende
 * `rate-limit-qps`: Sets the rate limit QPS.
 * `rate-limit-burst`: Sets the rate limit burst capacity.
 * `api-keys`: Sets the API keys, comma-separated.
-* `log-level`: Sets the log level, supports `error`, `debug`, `warn`, `info`.
+* `log-level`: Sets the log level, supports `error`, `debug`, `warn`, `info`, `none`. Overrides `log_level` from `config.json` at startup.
 * `health-check`: Runs a health check and exits, default `false`.
 * `enable-cors`: Enables Cross-Origin Resource Sharing, default `false`.
 
@@ -736,7 +736,7 @@ The service uses two configuration files: `config.json` for service runtime para
 - `rate_limit_qps` (integer): API requests per second limit, default `1000`.
 - `rate_limit_burst` (integer): API burst capacity limit, default `1000`.
 - `enable_cors` (boolean): Enables CORS, default `true`.
-- `log_level` (string): Log level (`debug`, `info`, `warn`, `error`), default `info`.
+- `log_level` (string): Log level (`debug`, `info`, `warn`, `error`, `none`), default `info`.
 - `api_keys` (string array): API authentication keys.
 - `auth_apis` (string array): Auth APIs：
     - default: ["/api/v1/manage/get-status-info",
