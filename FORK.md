@@ -62,6 +62,24 @@ Build images under your own name: `make docker-build DOCKER_IMAGE=<registry>/go-
   `docker-compose.test.yml`, runs the cache integration tests, removes the
   containers. Requires Docker Compose v2.3+.
 
+## Upstream pull requests
+
+The topic branches below are grouped into four stacked PR branches for
+upstream (merge in order; each one contains the previous). Their content
+equals `master` without the fork-only files. PR descriptions:
+`.fork/upstream-prs/pr1.md` ... `pr4.md`.
+
+| PR branch | Contains | Upstream PR | Status |
+|---|---|---|---|
+| `pr/1-test-infrastructure` | chore/fix-test-build, test/container-integration-tests | not opened | ready |
+| `pr/2-captcha-verification` | fix/one-time-captcha, fix/check-data-type-confusion, fix/random-captcha-keys, fix/no-answer-in-status-info | not opened | ready |
+| `pr/3-api-hardening` | fix/protect-rate-limit-endpoint, fix/api-key-handling, fix/cors-whitelist, fix/request-limits, fix/per-ip-rate-limit, fix/bind-captcha-to-client, docs/nginx-backend-integration | not opened | ready |
+| `pr/4-resources-and-operations` | fix/captcha-instance-map-races, fix/resource-path-hardening, fix/etcd-cache-lease, fix/memcache-client-lifecycle, fix/health-check-and-log-level, fix/dev-compose-localhost | not opened | ready |
+
+A follow-up change goes to its topic branch as usual; then cherry-pick it
+onto the PR branch that contains that topic (and rebase the later PR
+branches onto it).
+
 ## Topic branches
 
 Merge order into `master` follows the dependencies.
