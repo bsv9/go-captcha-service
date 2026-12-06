@@ -71,10 +71,10 @@ equals `master` without the fork-only files. PR descriptions:
 
 | PR branch | Contains | Upstream PR | Status |
 |---|---|---|---|
-| `pr/1-test-infrastructure` | chore/fix-test-build, test/container-integration-tests | not opened | ready |
-| `pr/2-captcha-verification` | fix/one-time-captcha, fix/check-data-type-confusion, fix/random-captcha-keys, fix/no-answer-in-status-info | not opened | ready |
-| `pr/3-api-hardening` | fix/protect-rate-limit-endpoint, fix/api-key-handling, fix/cors-whitelist, fix/request-limits, fix/per-ip-rate-limit, fix/bind-captcha-to-client, docs/nginx-backend-integration | not opened | ready |
-| `pr/4-resources-and-operations` | fix/captcha-instance-map-races, fix/resource-path-hardening, fix/etcd-cache-lease, fix/memcache-client-lifecycle, fix/health-check-and-log-level, fix/dev-compose-localhost | not opened | ready |
+| `pr/1-test-infrastructure` | chore/fix-test-build, test/container-integration-tests | [#7](https://github.com/wenlng/go-captcha-service/pull/7) | open |
+| `pr/2-captcha-verification` | fix/one-time-captcha, fix/check-data-type-confusion, fix/random-captcha-keys, fix/no-answer-in-status-info | [#8](https://github.com/wenlng/go-captcha-service/pull/8) | open |
+| `pr/3-api-hardening` | fix/protect-rate-limit-endpoint, fix/api-key-handling, fix/cors-whitelist, fix/request-limits, fix/per-ip-rate-limit, fix/bind-captcha-to-client, docs/nginx-backend-integration | [#9](https://github.com/wenlng/go-captcha-service/pull/9) | open |
+| `pr/4-resources-and-operations` | fix/captcha-instance-map-races, fix/resource-path-hardening, fix/etcd-cache-lease, fix/memcache-client-lifecycle, fix/health-check-and-log-level, fix/dev-compose-localhost | [#10](https://github.com/wenlng/go-captcha-service/pull/10) | open |
 
 A follow-up change goes to its topic branch as usual; then cherry-pick it
 onto the PR branch that contains that topic (and rebase the later PR
